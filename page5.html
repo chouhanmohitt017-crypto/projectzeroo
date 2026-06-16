@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reasons I Love You 💖</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 30px 15px;
+
+            background:
+                linear-gradient(rgba(0, 0, 0, .45), rgba(0, 0, 0, .45)),
+                url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=2000');
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        h1 {
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 35px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .flip-card {
+            height: 220px;
+            perspective: 1000px;
+        }
+
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform .8s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-inner {
+            transform: rotateY(180deg);
+        }
+
+        .front,
+        .back {
+
+            position: absolute;
+            width: 100%;
+            height: 100%;
+
+            backface-visibility: hidden;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+
+            padding: 20px;
+
+            border-radius: 20px;
+
+            background: rgba(255, 255, 255, .12);
+
+            backdrop-filter: blur(15px);
+
+            border: 1px solid rgba(255, 255, 255, .2);
+
+            color: white;
+
+        }
+
+        .front {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .back {
+            transform: rotateY(180deg);
+            line-height: 1.7;
+        }
+
+        .btn-box {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            background: linear-gradient(45deg, #ff4d6d, #ff85a2);
+        }
+
+        #musicBtn {
+
+            position: fixed;
+
+            top: 20px;
+            right: 20px;
+
+            z-index: 9999;
+
+            border: none;
+
+            padding: 10px 15px;
+
+            border-radius: 50px;
+
+            cursor: pointer;
+
+            font-size: 18px;
+
+            background: rgba(255, 255, 255, 0.8);
+
+            backdrop-filter: blur(10px);
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Reasons I Love You 💖</h1>
+
+    <div class="container">
+
+        <div class="flip-card">
+            <div class="flip-inner">
+                <div class="front">😊 Your Smile</div>
+                <div class="back">Your smile can instantly make my day better ❤️</div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-inner">
+                <div class="front">🌹 Your Care</div>
+                <div class="back">You always make me feel loved and valued 💖</div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-inner">
+                <div class="front">😘 Your Cuteness</div>
+                <div class="back">Every little thing you do feels adorable ✨</div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-inner">
+                <div class="front">🎵 Your Voice</div>
+                <div class="back">My favorite sound in the whole world ❤️</div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-inner">
+                <div class="front">🥹 Your Support</div>
+                <div class="back">You stand beside me in every situation 💕</div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-inner">
+                <div class="front">🌙 Your Presence</div>
+                <div class="back">Life feels peaceful whenever you're around 🌷</div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-inner">
+                <div class="front">💌 Your Messages</div>
+                <div class="back">My favorite notifications every day ❤️</div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-inner">
+                <div class="front">💫 Your Nature</div>
+                <div class="back">You have the most beautiful heart ✨</div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-inner">
+                <div class="front">😂 Your Laugh</div>
+                <div class="back">Hearing you laugh makes me happy instantly 💖</div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-inner">
+                <div class="front">💞 Our Memories</div>
+                <div class="back">Every memory with you is priceless 🌹</div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-inner">
+                <div class="front">👑 You</div>
+                <div class="back">Because you're simply YOU ❤️</div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-inner">
+                <div class="front">♾ Forever</div>
+                <div class="back">Because I want every future memory with you 💕</div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="btn-box">
+        <a href="page6.html" class="btn">
+            Birthday Cake 🎂
+        </a>
+    </div>
+    </script>
+    <audio id="bgMusic" loop>
+        <source src="audio/background.m4a" type="audio/mp4">
+    </audio>
+
+    <button id="musicBtn">🎵</button>
+
+
+    <script>
+
+        const bgMusic =
+            document.getElementById("bgMusic");
+
+        const musicBtn =
+            document.getElementById("musicBtn");
+
+        /* Start music after first interaction */
+
+        document.addEventListener("click", () => {
+
+            if (!localStorage.getItem("musicStarted")) {
+
+                bgMusic.volume = 0.20;
+
+                bgMusic.play();
+
+                localStorage.setItem(
+                    "musicStarted",
+                    "true"
+                );
+
+            }
+
+        }, { once: true });
+
+
+        /* Restore music */
+
+        window.addEventListener("load", () => {
+
+            const savedTime =
+                localStorage.getItem("musicTime");
+
+            if (savedTime) {
+
+                bgMusic.currentTime = savedTime;
+
+            }
+
+            if (localStorage.getItem("musicStarted")) {
+
+                bgMusic.volume = 0.20;
+
+                bgMusic.play().catch(() => { });
+
+            }
+
+        });
+
+
+        /* Save position */
+
+        setInterval(() => {
+
+            localStorage.setItem(
+                "musicTime",
+                bgMusic.currentTime
+            );
+
+        }, 1000);
+
+
+        /* Toggle button */
+
+        musicBtn.addEventListener("click", () => {
+
+            if (bgMusic.paused) {
+
+                bgMusic.play();
+
+                musicBtn.innerHTML = "🎵";
+
+            } else {
+
+                bgMusic.pause();
+
+                musicBtn.innerHTML = "🔇";
+
+            }
+
+        });
+
+    </script>
+</body>
+
+</html>

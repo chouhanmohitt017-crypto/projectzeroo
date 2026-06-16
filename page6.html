@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Birthday Cake 🎂</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            overflow: hidden;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .cake {
+
+            position: relative;
+            width: 220px;
+            height: 220px;
+            margin-top: 20px;
+
+        }
+
+        .layer1 {
+            position: absolute;
+            bottom: 0;
+            width: 220px;
+            height: 80px;
+            background: #ffb3c6;
+            border-radius: 20px;
+        }
+
+        .layer2 {
+            position: absolute;
+            bottom: 70px;
+            left: 20px;
+            width: 180px;
+            height: 60px;
+            background: #ffc8dd;
+            border-radius: 20px;
+        }
+
+        .layer3 {
+            position: absolute;
+            bottom: 120px;
+            left: 40px;
+            width: 140px;
+            height: 50px;
+            background: #ffe5ec;
+            border-radius: 20px;
+        }
+
+        .candle {
+            position: absolute;
+            width: 10px;
+            height: 45px;
+            background: white;
+            top: 35px;
+        }
+
+        .c1 {
+            left: 70px;
+        }
+
+        .c2 {
+            left: 105px;
+        }
+
+        .c3 {
+            left: 140px;
+        }
+
+        .flame {
+            position: absolute;
+            width: 14px;
+            height: 18px;
+            background: orange;
+            border-radius: 50%;
+            top: -16px;
+            left: -2px;
+            animation: flicker .4s infinite;
+        }
+
+        @keyframes flicker {
+
+            50% {
+                transform: scale(1.2);
+            }
+
+        }
+
+        button {
+
+            margin-top: 30px;
+
+            padding: 12px 25px;
+
+            border: none;
+
+            border-radius: 40px;
+
+            font-size: 16px;
+
+            cursor: pointer;
+
+            font-weight: 600;
+
+            background: white;
+
+            color: #ff4d6d;
+
+        }
+
+        #message {
+
+            margin-top: 25px;
+
+            font-size: 1.2rem;
+
+            font-weight: 600;
+
+            color: white;
+
+            display: none;
+
+            text-align: center;
+
+            padding: 0 20px;
+
+        }
+
+        .next {
+
+            display: none;
+
+            margin-top: 20px;
+
+            padding: 12px 28px;
+
+            background: white;
+
+            color: #ff4d6d;
+
+            border-radius: 40px;
+
+            text-decoration: none;
+
+            font-weight: 600;
+
+        }
+
+        .confetti {
+
+            position: absolute;
+
+            width: 10px;
+            height: 10px;
+
+            background: red;
+
+            top: -20px;
+
+            animation: fall 4s linear forwards;
+
+        }
+
+        @keyframes fall {
+
+            to {
+
+                transform: translateY(100vh) rotate(720deg);
+
+                opacity: 0;
+
+            }
+
+        }
+
+        #musicBtn {
+
+            position: fixed;
+
+            top: 20px;
+            right: 20px;
+
+            z-index: 9999;
+
+            border: none;
+
+            padding: 10px 15px;
+
+            border-radius: 50px;
+
+            cursor: pointer;
+
+            font-size: 18px;
+
+            background: rgba(255, 255, 255, 0.8);
+
+            backdrop-filter: blur(10px);
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Happy Birthday Madamjii ❤️</h1>
+
+    <div class="cake">
+
+        <div class="layer1"></div>
+        <div class="layer2"></div>
+        <div class="layer3"></div>
+
+        <div class="candle c1">
+            <div class="flame"></div>
+        </div>
+
+        <div class="candle c2">
+            <div class="flame"></div>
+        </div>
+
+        <div class="candle c3">
+            <div class="flame"></div>
+        </div>
+
+    </div>
+
+    <button onclick="blowCandles()">
+        🕯️ Blow The Candles
+    </button>
+
+    <div id="message">
+        🎂 Happy Birthday Babydoll ❤️<br>
+
+        May all your dreams come true ✨💖🌹
+    </div>
+
+    <a href="page7.html" class="next" id="nextBtn">
+        Open Your Gift 🎁
+    </a>
+
+    <script>
+
+        function blowCandles() {
+
+            document.querySelectorAll(".flame").forEach(f => {
+
+                f.style.display = "none";
+
+            });
+
+            document.getElementById("message").style.display = "block";
+
+            document.getElementById("nextBtn").style.display = "inline-block";
+
+            createConfetti();
+
+        }
+
+        function createConfetti() {
+
+            for (let i = 0; i < 150; i++) {
+
+                let confetti = document.createElement("div");
+
+                confetti.classList.add("confetti");
+
+                confetti.style.left = Math.random() * 100 + "vw";
+
+                confetti.style.background =
+                    `hsl(${Math.random() * 360},100%,50%)`;
+
+                confetti.style.animationDuration =
+                    (Math.random() * 3 + 2) + "s";
+
+                document.body.appendChild(confetti);
+
+                setTimeout(() => {
+
+                    confetti.remove();
+
+                }, 5000);
+
+            }
+
+        }
+
+    </script>
+    </script>
+    <audio id="bgMusic" loop>
+        <source src="audio/background.m4a" type="audio/mp4">
+    </audio>
+
+    <button id="musicBtn">🎵</button>
+
+
+    <script>
+
+        const bgMusic =
+            document.getElementById("bgMusic");
+
+        const musicBtn =
+            document.getElementById("musicBtn");
+
+        /* Start music after first interaction */
+
+        document.addEventListener("click", () => {
+
+            if (!localStorage.getItem("musicStarted")) {
+
+                bgMusic.volume = 0.20;
+
+                bgMusic.play();
+
+                localStorage.setItem(
+                    "musicStarted",
+                    "true"
+                );
+
+            }
+
+        }, { once: true });
+
+
+        /* Restore music */
+
+        window.addEventListener("load", () => {
+
+            const savedTime =
+                localStorage.getItem("musicTime");
+
+            if (savedTime) {
+
+                bgMusic.currentTime = savedTime;
+
+            }
+
+            if (localStorage.getItem("musicStarted")) {
+
+                bgMusic.volume = 0.20;
+
+                bgMusic.play().catch(() => { });
+
+            }
+
+        });
+
+
+        /* Save position */
+
+        setInterval(() => {
+
+            localStorage.setItem(
+                "musicTime",
+                bgMusic.currentTime
+            );
+
+        }, 1000);
+
+
+        /* Toggle button */
+
+        musicBtn.addEventListener("click", () => {
+
+            if (bgMusic.paused) {
+
+                bgMusic.play();
+
+                musicBtn.innerHTML = "🎵";
+
+            } else {
+
+                bgMusic.pause();
+
+                musicBtn.innerHTML = "🔇";
+
+            }
+
+        });
+
+    </script>
+</body>
+
+</html>

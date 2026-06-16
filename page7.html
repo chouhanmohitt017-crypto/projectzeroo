@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gift Surprise 🎁</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            overflow: hidden;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+
+            background: linear-gradient(135deg, #ff6b81, #ff9ff3);
+
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .gift {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            cursor: pointer;
+        }
+
+        .box {
+            position: absolute;
+            bottom: 0;
+            width: 180px;
+            height: 120px;
+            background: #ff4d6d;
+            border-radius: 10px;
+        }
+
+        .ribbon-v {
+            position: absolute;
+            left: 82px;
+            width: 16px;
+            height: 180px;
+            background: white;
+        }
+
+        .ribbon-h {
+            position: absolute;
+            top: 52px;
+            width: 180px;
+            height: 16px;
+            background: white;
+        }
+
+        .lid {
+            position: absolute;
+            top: 0;
+            width: 180px;
+            height: 50px;
+            background: #ff758f;
+            border-radius: 10px;
+            transition: 1s;
+            transform-origin: left;
+        }
+
+        .open .lid {
+            transform: rotate(-35deg) translateY(-40px);
+        }
+
+        .message {
+
+            display: none;
+            margin-top: 40px;
+            padding: 25px;
+
+            max-width: 500px;
+
+            text-align: center;
+
+            background: rgba(255, 255, 255, .15);
+
+            backdrop-filter: blur(10px);
+
+            border-radius: 20px;
+
+            color: white;
+
+            font-size: 1.1rem;
+
+        }
+
+        .next {
+
+            display: none;
+
+            margin-top: 25px;
+
+            padding: 12px 28px;
+
+            background: white;
+
+            color: #ff4d6d;
+
+            text-decoration: none;
+
+            border-radius: 40px;
+
+            font-weight: 600;
+
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+
+            from {
+                transform: translateY(100vh);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            animation: fall 4s linear forwards;
+        }
+
+        @keyframes fall {
+
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+
+        }
+
+        #musicBtn {
+
+            position: fixed;
+
+            top: 20px;
+            right: 20px;
+
+            z-index: 9999;
+
+            border: none;
+
+            padding: 10px 15px;
+
+            border-radius: 50px;
+
+            cursor: pointer;
+
+            font-size: 18px;
+
+            background: rgba(255, 255, 255, 0.8);
+
+            backdrop-filter: blur(10px);
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Your Birthday Gift 🎁</h1>
+
+    <div class="gift" id="gift" onclick="openGift()">
+
+        <div class="lid"></div>
+
+        <div class="box"></div>
+
+        <div class="ribbon-v"></div>
+
+        <div class="ribbon-h"></div>
+
+    </div>
+
+    <div class="message" id="msg">
+
+        💖 Madamjii 💖
+
+        <br><br>
+
+        You are the most beautiful gift that life has ever given me 🌹❤️
+
+        Every smile of yours is priceless ✨
+
+        Every moment with you is my favorite memory 💕
+
+        Thank you for making my life beautiful 🥹💖
+
+        Forever Yours,
+
+        <b>Bhonduu 😘💌</b>
+
+    </div>
+
+    <a href="page8.html" class="next" id="nextBtn">
+        Open Love Letter 💌
+    </a>
+
+    <script>
+
+        function openGift() {
+
+            document.getElementById("gift")
+                .classList.add("open");
+
+            document.getElementById("msg")
+                .style.display = "block";
+
+            document.getElementById("nextBtn")
+                .style.display = "inline-block";
+
+            confettiBlast();
+
+        }
+
+        function confettiBlast() {
+
+            for (let i = 0; i < 120; i++) {
+
+                let c = document.createElement("div");
+
+                c.classList.add("confetti");
+
+                c.style.left = Math.random() * 100 + "vw";
+
+                c.style.top = "-20px";
+
+                c.style.background =
+                    `hsl(${Math.random() * 360},100%,50%)`;
+
+                c.style.animationDuration =
+                    (Math.random() * 3 + 2) + "s";
+
+                document.body.appendChild(c);
+
+                setTimeout(() => {
+                    c.remove();
+                }, 5000);
+
+            }
+
+        }
+
+        function createHeart() {
+
+            let heart = document.createElement("div");
+
+            heart.classList.add("heart");
+
+            heart.innerHTML = "❤️";
+
+            heart.style.left = Math.random() * 100 + "vw";
+
+            heart.style.animationDuration =
+                (Math.random() * 4 + 4) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+
+        }
+
+        setInterval(createHeart, 500);
+
+    </script>
+    </script>
+    <audio id="bgMusic" loop>
+        <source src="audio/background.m4a" type="audio/mp4">
+    </audio>
+
+    <button id="musicBtn">🎵</button>
+
+
+    <script>
+
+        const bgMusic =
+            document.getElementById("bgMusic");
+
+        const musicBtn =
+            document.getElementById("musicBtn");
+
+        /* Start music after first interaction */
+
+        document.addEventListener("click", () => {
+
+            if (!localStorage.getItem("musicStarted")) {
+
+                bgMusic.volume = 0.20;
+
+                bgMusic.play();
+
+                localStorage.setItem(
+                    "musicStarted",
+                    "true"
+                );
+
+            }
+
+        }, { once: true });
+
+
+        /* Restore music */
+
+        window.addEventListener("load", () => {
+
+            const savedTime =
+                localStorage.getItem("musicTime");
+
+            if (savedTime) {
+
+                bgMusic.currentTime = savedTime;
+
+            }
+
+            if (localStorage.getItem("musicStarted")) {
+
+                bgMusic.volume = 0.20;
+
+                bgMusic.play().catch(() => { });
+
+            }
+
+        });
+
+
+        /* Save position */
+
+        setInterval(() => {
+
+            localStorage.setItem(
+                "musicTime",
+                bgMusic.currentTime
+            );
+
+        }, 1000);
+
+
+        /* Toggle button */
+
+        musicBtn.addEventListener("click", () => {
+
+            if (bgMusic.paused) {
+
+                bgMusic.play();
+
+                musicBtn.innerHTML = "🎵";
+
+            } else {
+
+                bgMusic.pause();
+
+                musicBtn.innerHTML = "🔇";
+
+            }
+
+        });
+
+    </script>
+</body>
+
+</html>

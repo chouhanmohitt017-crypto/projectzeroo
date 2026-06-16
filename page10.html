@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Final Surprise ❤️</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap"
+        rel="stylesheet">
+
+
+
+    html{
+    scroll-behavior:smooth;
+    }
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+
+            height: 100vh;
+            overflow-y: auto;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+
+            text-align: center;
+
+            background:
+                linear-gradient(rgba(0, 0, 0, .45), rgba(0, 0, 0, .45)),
+                url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=2000");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card {
+
+            width: 90%;
+            max-width: 750px;
+
+            padding: 35px;
+
+            background: rgba(255, 255, 255, .12);
+
+            backdrop-filter: blur(15px);
+
+            border-radius: 25px;
+
+            border: 1px solid rgba(255, 255, 255, .2);
+
+            color: white;
+
+        }
+
+        h1 {
+
+            font-family: 'Dancing Script', cursive;
+
+            font-size: 3.5rem;
+
+            margin-bottom: 20px;
+
+        }
+
+        .message {
+
+            line-height: 2;
+
+            font-size: 1.05rem;
+
+            margin-bottom: 25px;
+
+        }
+
+        audio {
+
+            width: 100%;
+
+            margin-top: 15px;
+
+        }
+
+        .end {
+
+            margin-top: 25px;
+
+            font-size: 1.2rem;
+
+            font-weight: 600;
+
+        }
+
+        .rose {
+
+            position: absolute;
+
+            font-size: 24px;
+
+            animation: fall linear infinite;
+
+        }
+
+        @keyframes fall {
+
+            from {
+                transform: translateY(-100px);
+            }
+
+            to {
+                transform: translateY(110vh);
+            }
+
+        }
+
+        .confetti {
+
+            position: absolute;
+
+            width: 10px;
+            height: 10px;
+
+            animation: confettiFall linear forwards;
+
+        }
+
+        @keyframes confettiFall {
+
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+
+        }
+
+
+
+        .restart-btn {
+
+            display: inline-block;
+
+            margin-top: 25px;
+
+            padding: 14px 30px;
+
+            border-radius: 50px;
+
+            text-decoration: none;
+
+            background: linear-gradient(45deg, #ff4d6d, #ff85a2);
+
+            color: white;
+
+            font-weight: 600;
+
+            transition: .3s;
+
+        }
+
+        .restart-btn:hover {
+
+            transform: scale(1.05);
+
+        }
+
+        #musicBtn {
+
+            position: fixed;
+
+            top: 20px;
+            right: 20px;
+
+            z-index: 9999;
+
+            border: none;
+
+            padding: 10px 15px;
+
+            border-radius: 50px;
+
+            cursor: pointer;
+
+            font-size: 18px;
+
+            background: rgba(255, 255, 255, 0.8);
+
+            backdrop-filter: blur(10px);
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <h1>Happy Birthday Madamjii ❤️</h1>
+
+        <div class="message">
+
+            💖 Today is all about you 💖
+
+            <br><br>
+
+            Thank you for bringing happiness into my life 🌹
+
+            Thank you for all the beautiful memories we created together ✨
+
+            These 2+ years have been the most special part of my journey ❤️
+
+            I hope your smile always shines bright 😊
+
+            May your dreams come true 🎂
+
+            May your happiness never end 🌷
+
+            And may we continue creating beautiful memories forever 💕
+
+        </div>
+
+        <h3>🎙️ A Special Voice Note For You</h3>
+
+        <audio controls>
+            <source src="audio/voice-note.m4a" type="audio/mp4">
+        </audio>
+
+        <div class="end">
+
+            Forever Yours ❤️
+
+            <br>
+
+            <b>Sir ji 😘💌</b>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        /* Falling Roses */
+
+        function createRose() {
+
+            let rose = document.createElement("div");
+
+            rose.classList.add("rose");
+
+            rose.innerHTML = Math.random() > 0.5 ? "🌹" : "🌷";
+
+            rose.style.left = Math.random() * 100 + "vw";
+
+            rose.style.animationDuration =
+                (Math.random() * 5 + 5) + "s";
+
+            document.body.appendChild(rose);
+
+            setTimeout(() => {
+                rose.remove();
+            }, 10000);
+
+        }
+
+        setInterval(createRose, 500);
+
+
+        /* Confetti Celebration */
+
+        function confetti() {
+
+            for (let i = 0; i < 200; i++) {
+
+                let c = document.createElement("div");
+
+                c.classList.add("confetti");
+
+                c.style.left = Math.random() * 100 + "vw";
+
+                c.style.top = "-20px";
+
+                c.style.background =
+                    `hsl(${Math.random() * 360},100%,50%)`;
+
+                c.style.animationDuration =
+                    (Math.random() * 4 + 2) + "s";
+
+                document.body.appendChild(c);
+
+                setTimeout(() => {
+                    c.remove();
+                }, 6000);
+
+            }
+
+        }
+
+        confetti();
+
+    </script>
+    <a href="index.html" class="restart-btn">
+        Start Again👋🏼
+    </a>
+
+
+
+    <audio id="bgMusic" loop>
+        <source src="audio/background.m4a" type="audio/mp4">
+    </audio>
+
+    <button id="musicBtn">🎵</button>
+
+
+
+    <script>
+
+        const bgMusic =
+            document.getElementById("bgMusic");
+
+        const musicBtn =
+            document.getElementById("musicBtn");
+
+        /* Start music after first interaction */
+
+        document.addEventListener("click", () => {
+
+            if (!localStorage.getItem("musicStarted")) {
+
+                bgMusic.volume = 0.20;
+
+                bgMusic.play();
+
+                localStorage.setItem(
+                    "musicStarted",
+                    "true"
+                );
+
+            }
+
+        }, { once: true });
+
+
+        /* Restore music */
+
+        window.addEventListener("load", () => {
+
+            const savedTime =
+                localStorage.getItem("musicTime");
+
+            if (savedTime) {
+
+                bgMusic.currentTime = savedTime;
+
+            }
+
+            if (localStorage.getItem("musicStarted")) {
+
+                bgMusic.volume = 0.20;
+
+                bgMusic.play().catch(() => { });
+
+            }
+
+        });
+
+
+        /* Save position */
+
+        setInterval(() => {
+
+            localStorage.setItem(
+                "musicTime",
+                bgMusic.currentTime
+            );
+
+        }, 1000);
+
+
+        /* Toggle button */
+
+        musicBtn.addEventListener("click", () => {
+
+            if (bgMusic.paused) {
+
+                bgMusic.play();
+
+                musicBtn.innerHTML = "🎵";
+
+            } else {
+
+                bgMusic.pause();
+
+                musicBtn.innerHTML = "🔇";
+
+            }
+
+        });
+
+    </script>
+</body>
+
+</html>

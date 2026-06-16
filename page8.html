@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Love Letter 💌</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            overflow: hidden;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: rgb(6, 0, 0);
+            margin-bottom: 30px;
+        }
+
+        .envelope {
+            position: relative;
+            width: 220px;
+            height: 140px;
+            cursor: pointer;
+        }
+
+        .base {
+            position: absolute;
+            width: 220px;
+            height: 140px;
+            background: rgb(160, 47, 47);
+            border-radius: 10px;
+        }
+
+        .flap {
+            position: absolute;
+            width: 0;
+            height: 0;
+
+            border-left: 110px solid transparent;
+            border-right: 110px solid transparent;
+            border-top: 80px solid #ffd6df;
+
+            transform-origin: top;
+            transition: 1s;
+        }
+
+        .open .flap {
+            transform: rotateX(180deg);
+        }
+
+        .popup {
+
+            display: none;
+
+            position: fixed;
+
+            top: 50%;
+            left: 50%;
+
+            transform: translate(-50%, -50%);
+
+            width: 90%;
+            max-width: 650px;
+
+            padding: 30px;
+
+            background: rgba(255, 255, 255, .15);
+
+            backdrop-filter: blur(15px);
+
+            border-radius: 25px;
+
+            color: rgb(6, 0, 0);
+
+            text-align: center;
+
+            z-index: 10;
+
+        }
+
+        .popup h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .popup p {
+            line-height: 1.9;
+        }
+
+        .close {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .next {
+            display: none;
+            margin-top: 25px;
+            padding: 12px 28px;
+            background: white;
+            color: #ff4d6d;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .rose {
+            position: absolute;
+            font-size: 22px;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+
+            from {
+                transform: translateY(-100px);
+            }
+
+            to {
+                transform: translateY(110vh);
+            }
+
+
+        }
+
+
+        #musicBtn {
+
+            position: fixed;
+            top: 20px;
+            right: 20px;
+
+            z-index: 9999;
+
+            border: none;
+
+            padding: 10px 15px;
+
+            border-radius: 50px;
+
+            cursor: pointer;
+
+            font-size: 18px;
+
+            background: rgba(255, 255, 255, 0.8);
+
+            backdrop-filter: blur(10px);
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Open My Letter 💌</h1>
+
+    <div class="envelope" id="env" onclick="openLetter()">
+
+        <div class="base"></div>
+        <div class="flap"></div>
+
+    </div>
+
+    <div class="popup" id="popup">
+
+        <h2>For My Madamjii ❤️</h2>
+
+        <p>
+
+            My Dearest Alishaa 💖
+
+            <br><br>
+
+            No matter how many birthdays come and go, you will always remain the most beautiful chapter of my life 🌹
+
+            Every smile of yours brightens my world ✨
+
+            Every conversation with you becomes my favorite memory 💕
+
+            Thank you for loving me, supporting me, and making these 2+ years so special ❤️
+
+            I promise to always cherish you, respect you, and stand beside you through every phase of life 🌷
+
+            You are my happiness, my peace, and my forever 💌
+
+            <br><br>
+
+            Forever Yours,
+
+            <b>Vandraa 💕</b>
+
+        </p>
+
+        <button class="close" onclick="closeLetter()">
+            Close 💌
+        </button>
+
+    </div>
+
+    <a href="page9.html" class="next" id="nextBtn">
+        Secret Heart ❤️
+    </a>
+
+    <script>
+
+        function openLetter() {
+
+            document.getElementById("env")
+                .classList.add("open");
+
+            document.getElementById("popup")
+                .style.display = "block";
+
+            document.getElementById("nextBtn")
+                .style.display = "inline-block";
+
+        }
+
+        function closeLetter() {
+
+            document.getElementById("popup")
+                .style.display = "none";
+
+        }
+
+        function createRose() {
+
+            let rose = document.createElement("div");
+
+            rose.classList.add("rose");
+
+            rose.innerHTML = "🌹";
+
+            rose.style.left = Math.random() * 100 + "vw";
+
+            rose.style.animationDuration =
+                (Math.random() * 5 + 5) + "s";
+
+            document.body.appendChild(rose);
+
+            setTimeout(() => {
+                rose.remove();
+            }, 10000);
+
+        }
+
+        setInterval(createRose, 500);
+
+    </script>
+    </script>
+    <audio id="bgMusic" loop>
+        <source src="audio/background.m4a" type="audio/mp4">
+    </audio>
+
+    <button id="musicBtn">🎵</button>
+
+
+    <script>
+
+        const bgMusic =
+            document.getElementById("bgMusic");
+
+        const musicBtn =
+            document.getElementById("musicBtn");
+
+        /* Start music after first interaction */
+
+        document.addEventListener("click", () => {
+
+            if (!localStorage.getItem("musicStarted")) {
+
+                bgMusic.volume = 0.20;
+
+                bgMusic.play();
+
+                localStorage.setItem(
+                    "musicStarted",
+                    "true"
+                );
+
+            }
+
+        }, { once: true });
+
+
+        /* Restore music */
+
+        window.addEventListener("load", () => {
+
+            const savedTime =
+                localStorage.getItem("musicTime");
+
+            if (savedTime) {
+
+                bgMusic.currentTime = savedTime;
+
+            }
+
+            if (localStorage.getItem("musicStarted")) {
+
+                bgMusic.volume = 0.20;
+
+                bgMusic.play().catch(() => { });
+
+            }
+
+        });
+
+
+        /* Save position */
+
+        setInterval(() => {
+
+            localStorage.setItem(
+                "musicTime",
+                bgMusic.currentTime
+            );
+
+        }, 1000);
+
+
+        /* Toggle button */
+
+        musicBtn.addEventListener("click", () => {
+
+            if (bgMusic.paused) {
+
+                bgMusic.play();
+
+                musicBtn.innerHTML = "🎵";
+
+            } else {
+
+                bgMusic.pause();
+
+                musicBtn.innerHTML = "🔇";
+
+            }
+
+        });
+
+    </script>
+</body>
+
+</html>

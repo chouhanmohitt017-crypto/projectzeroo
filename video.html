@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>One Special Msg by your Bhounduu😁😁❤️</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background:
+                linear-gradient(rgba(0, 0, 0, .45), rgba(0, 0, 0, .45)),
+                url("images/bg.jpg");
+
+            background-size: cover;
+            background-position: center;
+
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .container {
+
+            width: 100%;
+            max-width: 900px;
+
+            padding: 25px;
+
+            background: rgba(255, 255, 255, .12);
+
+            backdrop-filter: blur(15px);
+
+            border-radius: 25px;
+
+            border: 1px solid rgba(255, 255, 255, .2);
+
+            text-align: center;
+
+            color: white;
+
+            z-index: 2;
+        }
+
+        h1 {
+
+            font-family: 'Dancing Script', cursive;
+
+            font-size: 3rem;
+
+            margin-bottom: 10px;
+
+        }
+
+        .subtitle {
+
+            margin-bottom: 20px;
+
+            font-size: 1rem;
+
+            opacity: .9;
+        }
+
+        video {
+
+            width: 100%;
+
+            border-radius: 20px;
+
+            box-shadow: 0 0 25px rgba(255, 255, 255, .2);
+
+        }
+
+        #continueBtn {
+            display: inline-block;
+
+            margin-top: 25px;
+
+            padding: 14px 30px;
+
+            border: none;
+
+            border-radius: 50px;
+
+            background: linear-gradient(45deg, #ff4d6d, #ff85a2);
+
+            color: white;
+
+            font-weight: 600;
+
+            text-decoration: none;
+
+            cursor: pointer;
+
+        }
+
+        .flower {
+
+            position: absolute;
+
+            font-size: 24px;
+
+            animation: fall linear infinite;
+
+            pointer-events: none;
+
+        }
+
+        @keyframes fall {
+
+            from {
+                transform: translateY(-100px);
+            }
+
+            to {
+                transform: translateY(110vh);
+            }
+
+        }
+
+        .confetti {
+
+            position: absolute;
+
+            width: 10px;
+            height: 10px;
+
+            animation: confettiFall linear forwards;
+
+        }
+
+        @keyframes confettiFall {
+
+            to {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #ff4d88;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.08);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="audio/background.m4a" type="audio/mp4">
+    </audio>
+
+    <div class="container">
+
+        <h1>One Special Msg by your Bhounduu😁❤️</h1>
+
+        <p class="subtitle">
+            Every moment with you is a memory I'll cherish forever ✨🌹
+        </p>
+
+        <video id="loveVideo" controls>
+            <source src="videos/memory-video.mp4" type="video/mp4">
+            Your browser does not support video.
+        </video>
+
+        <br>
+
+
+        <a href="page2.html" id="continueBtn" class="btn">
+            Continue Our Journey ❤️
+        </a>
+        </a>
+    </div>
+
+
+    <script>
+
+        /* Background Music Restore */
+
+        const bgMusic =
+            document.getElementById("bgMusic");
+
+        window.addEventListener("load", () => {
+
+            const savedTime =
+                localStorage.getItem("musicTime");
+
+            if (savedTime) {
+
+                bgMusic.currentTime = savedTime;
+
+            }
+
+            if (localStorage.getItem("musicStarted")) {
+
+                bgMusic.volume = 0.20;
+
+                bgMusic.play().catch(() => { });
+
+            }
+
+        });
+
+        /* Save Music Position */
+
+        setInterval(() => {
+
+            localStorage.setItem(
+                "musicTime",
+                bgMusic.currentTime
+            );
+
+        }, 1000);
+
+        /* Video Logic */
+
+        const video =
+            document.getElementById("loveVideo");
+
+        video.addEventListener("play", () => {
+
+            bgMusic.pause();
+
+        });
+
+        video.addEventListener("pause", () => {
+
+            if (video.currentTime < video.duration) {
+
+                bgMusic.play();
+
+            }
+
+        });
+
+        video.addEventListener("ended", () => {
+
+            bgMusic.play();
+
+            document.getElementById("continueBtn")
+                .style.display = "inline-block";
+
+            launchConfetti();
+
+            document.getElementById("continueBtn")
+                .scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+        });
+
+        /* Roses & Tulips */
+
+        function createFlower() {
+
+            let flower =
+                document.createElement("div");
+
+            flower.classList.add("flower");
+
+            flower.innerHTML =
+                Math.random() > 0.5 ? "🌹" : "🌷";
+
+            flower.style.left =
+                Math.random() * 100 + "vw";
+
+            flower.style.animationDuration =
+                (Math.random() * 5 + 5) + "s";
+
+            document.body.appendChild(flower);
+
+            setTimeout(() => {
+                flower.remove();
+            }, 10000);
+
+        }
+
+        setInterval(createFlower, 700);
+
+        /* Confetti */
+
+        function launchConfetti() {
+
+            for (let i = 0; i < 150; i++) {
+
+                let c =
+                    document.createElement("div");
+
+                c.classList.add("confetti");
+
+                c.style.left =
+                    Math.random() * 100 + "vw";
+
+                c.style.top = "-20px";
+
+                c.style.background =
+                    `hsl(${Math.random() * 360},100%,50%)`;
+
+                c.style.animationDuration =
+                    (Math.random() * 3 + 2) + "s";
+
+                document.body.appendChild(c);
+
+                setTimeout(() => {
+                    c.remove();
+                }, 5000);
+
+            }
+
+        }
+
+    </script>
+
+
+
+
+</body>
+
+</html>

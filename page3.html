@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Memories ❤️</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 30px 15px;
+            background:
+                linear-gradient(rgba(0, 0, 0, .45), rgba(0, 0, 0, .45)),
+                url('https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .title {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .title h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+        }
+
+        .title p {
+            margin-top: 10px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: .4s;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.03);
+        }
+
+        .card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .caption {
+            text-align: center;
+            color: white;
+            margin-top: 12px;
+            font-weight: 500;
+        }
+
+        .btn-box {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            background: linear-gradient(45deg, #ff4d6d, #ff85a2);
+        }
+
+        .slideshow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, .95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .slideshow img {
+            max-width: 90%;
+            max-height: 85%;
+            border-radius: 15px;
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 35px;
+            color: white;
+            cursor: pointer;
+        }
+
+        #musicBtn {
+
+            position: fixed;
+
+            top: 20px;
+            right: 20px;
+
+            z-index: 9999;
+
+            border: none;
+
+            padding: 10px 15px;
+
+            border-radius: 50px;
+
+            cursor: pointer;
+
+            font-size: 18px;
+
+            background: rgba(255, 255, 255, 0.8);
+
+            backdrop-filter: blur(10px);
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="title">
+        <h1>Our Beautiful Memories ❤️</h1>
+        <p>Every picture holds a thousand emotions ✨</p>
+    </div>
+
+    <div class="gallery">
+
+        <div class="card">
+            <img src="images/photo1.jpg" onclick="openSlide(this.src)">
+            <div class="caption">"Our Favorite Memory ❤️"</div>
+        </div>
+
+        <div class="card">
+            <img src="images/photo2.jpg" onclick="openSlide(this.src)">
+            <div class="caption">"Your Beautiful Smile 😘"</div>
+        </div>
+
+        <div class="card">
+            <img src="images/photo3.jpg" onclick="openSlide(this.src)">
+            <div class="caption">"My Happiness 💖"</div>
+        </div>
+
+        <div class="card">
+            <img src="images/photo4.jpg" onclick="openSlide(this.src)">
+            <div class="caption">"A photo I'll keep coming back to again and again ✨🌹"</div>
+        </div>
+
+        <div class="card">
+            <img src="images/photo5.jpg" onclick="openSlide(this.src)">
+            <div class="caption">"A hug I'll remember forever ❤️"</div>
+        </div>
+        <div class="card">
+            <img src="images/photo6.jpg" onclick="openSlide(this.src)">
+            <div class="caption">"A tiny bundle of cuteness 🥰💖"</div>
+        </div>
+
+        <div class="card">
+            <img src="images/photo7.jpg" onclick="openSlide(this.src)">
+            <div class="caption">A beautiful memory captured in one frame 🌸" </div>
+        </div>
+
+        <div class="card">
+            <img src="images/photo8.jpg" onclick="openSlide(this.src)">
+            <div class="caption">"Cute then, beautiful now ✨" </div>
+        </div>
+    </div>
+
+    <div class="btn-box">
+        <a href="page4.html" class="btn">
+            Read My Note 💌
+        </a>
+    </div>
+
+    <div class="slideshow" id="slide">
+
+        <span class="close" onclick="closeSlide()">&times;</span>
+
+        <img id="slideImg">
+
+    </div>
+
+    <script>
+
+        function openSlide(src) {
+
+            document.getElementById("slide").style.display = "flex";
+
+            document.getElementById("slideImg").src = src;
+
+        }
+
+        function closeSlide() {
+
+            document.getElementById("slide").style.display = "none";
+
+        }
+
+    </script>
+    </script>
+    <audio id="bgMusic" loop>
+        <source src="audio/background.m4a" type="audio/mp4">
+    </audio>
+
+    <button id="musicBtn">🎵</button>
+
+
+    <script>
+
+        const bgMusic =
+            document.getElementById("bgMusic");
+
+        const musicBtn =
+            document.getElementById("musicBtn");
+
+        /* Start music after first interaction */
+
+        document.addEventListener("click", () => {
+
+            if (!localStorage.getItem("musicStarted")) {
+
+                bgMusic.volume = 0.20;
+
+                bgMusic.play();
+
+                localStorage.setItem(
+                    "musicStarted",
+                    "true"
+                );
+
+            }
+
+        }, { once: true });
+
+
+        /* Restore music */
+
+        window.addEventListener("load", () => {
+
+            const savedTime =
+                localStorage.getItem("musicTime");
+
+            if (savedTime) {
+
+                bgMusic.currentTime = savedTime;
+
+            }
+
+            if (localStorage.getItem("musicStarted")) {
+
+                bgMusic.volume = 0.20;
+
+                bgMusic.play().catch(() => { });
+
+            }
+
+        });
+
+
+        /* Save position */
+
+        setInterval(() => {
+
+            localStorage.setItem(
+                "musicTime",
+                bgMusic.currentTime
+            );
+
+        }, 1000);
+
+
+        /* Toggle button */
+
+        musicBtn.addEventListener("click", () => {
+
+            if (bgMusic.paused) {
+
+                bgMusic.play();
+
+                musicBtn.innerHTML = "🎵";
+
+            } else {
+
+                bgMusic.pause();
+
+                musicBtn.innerHTML = "🔇";
+
+            }
+
+        });
+
+    </script>
+</body>
+
+</html>

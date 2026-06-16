@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Secret Heart ❤️</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            overflow: hidden;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+
+            background: linear-gradient(135deg, #ff6b81, #ff9ff3);
+
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        #heart {
+            font-size: 90px;
+            cursor: pointer;
+            transition: .3s;
+            user-select: none;
+        }
+
+        #heart:hover {
+            transform: scale(1.15);
+        }
+
+        .bigHeart {
+
+            font-size: 180px;
+
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+
+        }
+
+        #message {
+
+            display: none;
+
+            margin-top: 20px;
+
+            font-size: 1.4rem;
+
+            color: white;
+
+            font-weight: 600;
+
+            padding: 0 20px;
+
+        }
+
+        .next {
+
+            display: none;
+
+            margin-top: 30px;
+
+            padding: 12px 30px;
+
+            border-radius: 40px;
+
+            text-decoration: none;
+
+            background: white;
+
+            color: #ff4d6d;
+
+            font-weight: 600;
+
+        }
+
+        .confetti {
+
+            position: absolute;
+
+            width: 10px;
+            height: 10px;
+
+            animation: fall 4s linear forwards;
+
+        }
+
+        @keyframes fall {
+
+            to {
+
+                transform: translateY(100vh) rotate(720deg);
+
+                opacity: 0;
+
+            }
+
+        }
+
+        .float-heart {
+
+            position: absolute;
+
+            font-size: 22px;
+
+            animation: floatUp linear infinite;
+
+        }
+
+        @keyframes floatUp {
+
+            from {
+                transform: translateY(100vh);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+
+
+        }
+
+        #musicBtn {
+
+            position: fixed;
+
+            top: 20px;
+            right: 20px;
+
+            z-index: 9999;
+
+            border: none;
+
+            padding: 10px 15px;
+
+            border-radius: 50px;
+
+            cursor: pointer;
+
+            font-size: 18px;
+
+            background: rgba(255, 255, 255, 0.8);
+
+            backdrop-filter: blur(10px);
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Secret Heart ❤️</h1>
+
+    <p>
+        Find the hidden love by clicking the heart 5 times 💖
+    </p>
+
+    <div id="heart" onclick="clickHeart()">
+        ❤️
+    </div>
+
+    <div id="message">
+
+        💖 Congratulations Madamjii 💖
+
+        <br><br>
+
+        You unlocked my secret heart ❤️
+
+        I Love You Today,
+        Tomorrow,
+        Forever and Always 🌹✨
+
+        <br><br>
+
+        Forever Yours,
+
+        <b>Kuchupuchu 😘💌</b>
+
+    </div>
+
+    <a href="page10.html" id="nextBtn" class="next">
+        Final Surprise 🎙️
+    </a>
+
+    <script>
+
+        let clicks = 0;
+
+        function clickHeart() {
+
+            clicks++;
+
+            const heart =
+                document.getElementById("heart");
+
+            if (clicks < 5) {
+
+                heart.style.transform =
+                    `scale(${1 + clicks * 0.15})`;
+
+            }
+
+            if (clicks === 5) {
+
+                heart.classList.add("bigHeart");
+
+                document.getElementById("message")
+                    .style.display = "block";
+
+                document.getElementById("nextBtn")
+                    .style.display = "inline-block";
+
+                confettiBlast();
+
+            }
+
+        }
+
+        function confettiBlast() {
+
+            for (let i = 0; i < 180; i++) {
+
+                let c = document.createElement("div");
+
+                c.classList.add("confetti");
+
+                c.style.left = Math.random() * 100 + "vw";
+
+                c.style.top = "-20px";
+
+                c.style.background =
+                    `hsl(${Math.random() * 360},100%,50%)`;
+
+                c.style.animationDuration =
+                    (Math.random() * 3 + 2) + "s";
+
+                document.body.appendChild(c);
+
+                setTimeout(() => {
+                    c.remove();
+                }, 5000);
+
+            }
+
+        }
+
+        function floatingHeart() {
+
+            let heart = document.createElement("div");
+
+            heart.classList.add("float-heart");
+
+            heart.innerHTML = "❤️";
+
+            heart.style.left = Math.random() * 100 + "vw";
+
+            heart.style.animationDuration =
+                (Math.random() * 4 + 4) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+
+        }
+
+        setInterval(floatingHeart, 400);
+
+    </script>
+    <audio id="bgMusic" loop>
+        <source src="audio/background.m4a" type="audio/mp4">
+    </audio>
+
+    <button id="musicBtn">🎵</button>
+
+
+
+    <script>
+
+        const bgMusic =
+            document.getElementById("bgMusic");
+
+        const musicBtn =
+            document.getElementById("musicBtn");
+
+        /* Start music after first interaction */
+
+        document.addEventListener("click", () => {
+
+            if (!localStorage.getItem("musicStarted")) {
+
+                bgMusic.volume = 0.20;
+
+                bgMusic.play();
+
+                localStorage.setItem(
+                    "musicStarted",
+                    "true"
+                );
+
+            }
+
+        }, { once: true });
+
+
+        /* Restore music */
+
+        window.addEventListener("load", () => {
+
+            const savedTime =
+                localStorage.getItem("musicTime");
+
+            if (savedTime) {
+
+                bgMusic.currentTime = savedTime;
+
+            }
+
+            if (localStorage.getItem("musicStarted")) {
+
+                bgMusic.volume = 0.20;
+
+                bgMusic.play().catch(() => { });
+
+            }
+
+        });
+
+
+        /* Save position */
+
+        setInterval(() => {
+
+            localStorage.setItem(
+                "musicTime",
+                bgMusic.currentTime
+            );
+
+        }, 1000);
+
+
+        /* Toggle button */
+
+        musicBtn.addEventListener("click", () => {
+
+            if (bgMusic.paused) {
+
+                bgMusic.play();
+
+                musicBtn.innerHTML = "🎵";
+
+            } else {
+
+                bgMusic.pause();
+
+                musicBtn.innerHTML = "🔇";
+
+            }
+
+        });
+
+    </script>
+</body>
+
+</html>
